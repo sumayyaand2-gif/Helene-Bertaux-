@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hélène Bertaux – Pour aller plus loin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --dark: #1a1208;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --terracotta: #c0623a;
+    --sage: #7a8c6e;
+    --correct: #4a7c59;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* Header */
+  header {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px; right: -40px; bottom: -40px;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(184,134,11,0.06) 20px,
+      rgba(184,134,11,0.06) 21px
+    );
+  }
+
+  .header-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    position: relative;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .header-sub {
+    margin-top: 12px;
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    font-weight: 300;
+    position: relative;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 32px auto 0;
+    position: relative;
+  }
+
+  /* Sections */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 44px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(26,18,8,0.15);
+  }
+
+  /* Resource cards */
+  .resource-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(26,18,8,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .resource-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .resource-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3a2e1a;
+  }
+
+  .resource-text a {
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .resource-text a:hover { text-decoration: underline; }
+
+  .resource-text strong {
+    display: block;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 2px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Quiz */
+  .quiz-intro {
+    font-size: 14px;
+    color: #5a4a30;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 16px rgba(26,18,8,0.07);
+  }
+
+  .question-number {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    color: var(--dark);
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option {
+    padding: 11px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #e0d8c8;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    user-select: none;
+  }
+
+  .option:hover {
+    border-color: var(--gold);
+    background: #fdf8ee;
+  }
+
+  .option-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(184,134,11,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .option.correct {
+    background: #eef5f1;
+    border-color: var(--correct);
+    color: var(--correct);
+  }
+
+  .option.correct .option-letter {
+    background: var(--correct);
+    color: white;
+  }
+
+  .option.wrong {
+    background: #fdf0ee;
+    border-color: var(--terracotta);
+    color: #9b4a30;
+    opacity: 0.7;
+  }
+
+  .option.wrong .option-letter {
+    background: var(--terracotta);
+    color: white;
+  }
+
+  .feedback {
+    margin-top: 14px;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+
+  .feedback.correct-msg {
+    background: #eef5f1;
+    color: var(--correct);
+    font-weight: 500;
+  }
+
+  .feedback.wrong-msg {
+    background: #fdf0ee;
+    color: var(--terracotta);
+  }
+
+  /* Score */
+  #score-section {
+    display: none;
+    background: var(--dark);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  #score-section.show { display: block; }
+
+  .score-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .score-label {
+    font-size: 13px;
+    opacity: 0.6;
+    margin-top: 6px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .score-msg {
+    margin-top: 16px;
+    font-size: 15px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    opacity: 0.85;
+  }
+
+  .btn-retry {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+  }
+
+  .btn-retry:hover { background: var(--gold-light); }
+
+  footer {
+    text-align: center;
+    margin-top: 52px;
+    font-size: 12px;
+    color: rgba(26,18,8,0.35);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Pour aller plus loin</div>
+  <h1>Hélène <em>Bertaux</em></h1>
+  <p class="header-sub">Sculptrice & pionnière du féminisme artistique</p>
+  <div class="divider"></div>
+</header>
+
+<div class="container">
+
+  <!-- Resources -->
+  <h2 class="section-title">📚 Ressources</h2>
+
+  <div class="resource-card">
+    <div class="resource-icon">🔗</div>
+    <div class="resource-text">
+      <strong>Site officiel</strong>
+      Ministère de la Culture : <a href="https://culture.gouv.fr" target="_blank">culture.gouv.fr</a><br>
+      <span style="color:#888; font-size:13px">(rechercher "Hélène Bertaux")</span>
+    </div>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-icon">📖</div>
+    <div class="resource-text">
+      <strong>À lire</strong>
+      <em>Une conquête féministe : Mme Léon Bertaux</em><br>
+      Édouard Lepage, 1911
+    </div>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-icon">🖼️</div>
+    <div class="resource-text">
+      <strong>Ses œuvres</strong>
+      Visibles au <strong>Petit Palais</strong> à Paris<br>et au <strong>musée des Beaux-Arts de Nantes</strong>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <h2 class="section-title">🎯 Quiz</h2>
+  <p class="quiz-intro">Testez vos connaissances sur Hélène Bertaux !</p>
+
+  <!-- Q1 -->
+  <div class="question-card" id="q1">
+    <div class="question-number">Question 1 / 3</div>
+    <p class="question-text">En quelle année Hélène Bertaux a-t-elle fondé l'Union des Femmes Peintres et Sculpteurs ?</p>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q1',false)"><span class="option-letter">A</span> 1870</div>
+      <div class="option" onclick="answer(this,'q1',true)"><span class="option-letter">B</span> 1881</div>
+      <div class="option" onclick="answer(this,'q1',false)"><span class="option-letter">C</span> 1895</div>
+      <div class="option" onclick="answer(this,'q1',false)"><span class="option-letter">D</span> 1903</div>
+    </div>
+    <div class="feedback correct-msg" id="q1-correct">✅ Bonne réponse ! L'Union des Femmes Peintres et Sculpteurs fut fondée en 1881.</div>
+    <div class="feedback wrong-msg" id="q1-wrong">❌ Pas tout à fait… La bonne réponse est 1881.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card" id="q2">
+    <div class="question-number">Question 2 / 3</div>
+    <p class="question-text">Quelle a été la grande victoire obtenue grâce au combat d'Hélène Bertaux ?</p>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q2',false)"><span class="option-letter">A</span> La création d'un musée dédié aux femmes artistes</div>
+      <div class="option" onclick="answer(this,'q2',true)"><span class="option-letter">B</span> L'entrée des femmes à l'École nationale des Beaux-Arts</div>
+      <div class="option" onclick="answer(this,'q2',false)"><span class="option-letter">C</span> L'égalité de salaire entre artistes hommes et femmes</div>
+      <div class="option" onclick="answer(this,'q2',false)"><span class="option-letter">D</span> L'exposition des femmes au Louvre</div>
+    </div>
+    <div class="feedback correct-msg" id="q2-correct">✅ Exact ! Elle a obtenu l'ouverture de l'École des Beaux-Arts aux femmes.</div>
+    <div class="feedback wrong-msg" id="q2-wrong">❌ Pas tout à fait… La bonne réponse est l'entrée des femmes à l'École nationale des Beaux-Arts.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card" id="q3">
+    <div class="question-number">Question 3 / 3</div>
+    <p class="question-text">Dans quel domaine artistique Hélène Bertaux s'est-elle principalement illustrée ?</p>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q3',false)"><span class="option-letter">A</span> La peinture</div>
+      <div class="option" onclick="answer(this,'q3',false)"><span class="option-letter">B</span> La photographie</div>
+      <div class="option" onclick="answer(this,'q3',true)"><span class="option-letter">C</span> La sculpture</div>
+      <div class="option" onclick="answer(this,'q3',false)"><span class="option-letter">D</span> La littérature</div>
+    </div>
+    <div class="feedback correct-msg" id="q3-correct">✅ Bravo ! Hélène Bertaux était sculptrice.</div>
+    <div class="feedback wrong-msg" id="q3-wrong">❌ Pas tout à fait… Hélène Bertaux était avant tout sculptrice.</div>
+  </div>
+
+  <!-- Score -->
+  <div id="score-section">
+    <div class="score-number" id="score-num">0/3</div>
+    <div class="score-label">Bonnes réponses</div>
+    <div class="score-msg" id="score-msg"></div>
+    <button class="btn-retry" onclick="resetQuiz()">Recommencer</button>
+  </div>
+
+  <footer>Hélène Bertaux (1825–1909) — Pionnière du féminisme artistique en France</footer>
+</div>
+
+<script>
+  const answered = { q1: false, q2: false, q3: false };
+  const scores = { q1: false, q2: false, q3: false };
+
+  function answer(el, qid, isCorrect) {
+    if (answered[qid]) return;
+    answered[qid] = true;
+    scores[qid] = isCorrect;
+
+    const opts = el.parentElement.querySelectorAll('.option');
+    opts.forEach(o => o.style.pointerEvents = 'none');
+
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      opts.forEach(o => {
+        if (o.getAttribute('onclick').includes('true')) o.classList.add('correct');
+      });
+    }
+
+    document.getElementById(qid + (isCorrect ? '-correct' : '-wrong')).classList.add('show');
+
+    if (Object.values(answered).every(Boolean)) {
+      setTimeout(showScore, 600);
+    }
+  }
+
+  function showScore() {
+    const total = Object.values(scores).filter(Boolean).length;
+    document.getElementById('score-num').textContent = total + '/3';
+    const msgs = ['Retentez votre chance !', 'Pas mal, continuez à explorer !', 'Très bien !', 'Parfait ! Vous connaissez bien Hélène Bertaux !'];
+    document.getElementById('score-msg').textContent = msgs[total];
+    document.getElementById('score-section').classList.add('show');
+    document.getElementById('score-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function resetQuiz() {
+    ['q1','q2','q3'].forEach(qid => {
+      answered[qid] = false;
+      scores[qid] = false;
+      const card = document.getElementById(qid);
+      card.querySelectorAll('.option').forEach(o => {
+        o.className = 'option';
+        o.style.pointerEvents = '';
+      });
+      card.querySelectorAll('.feedback').forEach(f => f.classList.remove('show'));
+    });
+    document.getElementById('score-section').classList.remove('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
